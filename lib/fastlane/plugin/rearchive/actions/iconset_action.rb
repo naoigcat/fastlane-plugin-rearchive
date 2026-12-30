@@ -57,7 +57,7 @@ module Fastlane
           icons_plist_key = ":CFBundleIcons#{idiom_suffix}:CFBundlePrimaryIcon:CFBundleIconFiles"
           plist_buddy.exec("Add #{icons_plist_key} array")
           icons.each do |icon|
-            relative_path = archive.app_path((icon[:target]).to_s)
+            relative_path = archive.app_path(icon[:target].to_s)
             local_path = archive.local_path(relative_path)
             FastlaneCore::UI.message("Copy icon from #{icon[:source].shellescape} to #{local_path.shellescape}")
             system("cp #{icon[:source].shellescape} #{local_path.shellescape}", exception: true)
@@ -121,20 +121,20 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :archive_path,
-                               description: "The path of the .ipa or .xcarchive to be modified",
-                                  optional: false,
-                                      type: String),
+                                       description: "The path of the .ipa or .xcarchive to be modified",
+                                       optional: false,
+                                       type: String),
 
           FastlaneCore::ConfigItem.new(key: :iconset_path,
-                               description: "The path to iconset to swap into the .ipa or .xcarchive",
-                                  optional: false,
-                                      type: String),
+                                       description: "The path to iconset to swap into the .ipa or .xcarchive",
+                                       optional: false,
+                                       type: String),
 
           FastlaneCore::ConfigItem.new(key: :verbose,
-                               description: "Display the output of commands",
-                                  optional: true,
-                             default_value: false,
-                                      type: Boolean)
+                                       description: "Display the output of commands",
+                                       optional: true,
+                                       default_value: false,
+                                       type: Boolean)
         ]
       end
 

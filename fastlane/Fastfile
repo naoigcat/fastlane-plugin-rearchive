@@ -33,7 +33,11 @@ end
 
 # Pay no attention to the man behind the curtain
 private_lane :create_sample_ipa do
-  File.delete("../example/Example.ipa") if File.exist?("../example/Example.ipa")
+  begin
+    File.delete("../example/Example.ipa")
+  rescue Errno::ENOENT
+    # The sample may not have been created yet.
+  end
   Dir.chdir("../example/layout/") do
     sh("zip ../Example.ipa -r * ")
   end

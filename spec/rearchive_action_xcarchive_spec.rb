@@ -119,7 +119,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
             archive_path: @archive_path,
             iconset_path: "example/Blue.appiconset"
           )
-          result = archive_contains("Products/Applications/Example.app/Orange29x29@2x.png")
+          result = archive_contains?("Products/Applications/Example.app/Orange29x29@2x.png")
           expect(result).to be false
         end
 
@@ -128,7 +128,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
             archive_path: @archive_path,
             iconset_path: "example/Blue.appiconset"
           )
-          result = archive_contains("Products/Applications/Example.app/Blue29x29@2x.png")
+          result = archive_contains?("Products/Applications/Example.app/Blue29x29@2x.png")
           expect(result).to be true
         end
 
@@ -137,7 +137,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
             archive_path: @archive_path,
             iconset_path: "example/Blue.appiconset"
           )
-          result = archive_contains("Products/Applications/Example.app/Blue60x60@3x.png")
+          result = archive_contains?("Products/Applications/Example.app/Blue60x60@3x.png")
           expect(result).to be false
         end
       end
@@ -221,7 +221,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
               "GoogleService-Info.plist"
             ]
           )
-          result = archive_contains("Products/Applications/Example.app/GoogleService-Info.plist")
+          result = archive_contains?("Products/Applications/Example.app/GoogleService-Info.plist")
           expect(result).to be false
         end
 
@@ -232,7 +232,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
               "/Info.plist"
             ]
           )
-          result = archive_contains("Info.plist")
+          result = archive_contains?("Info.plist")
           expect(result).to be false
         end
       end
@@ -243,7 +243,7 @@ describe Fastlane::RearchiveHelper::XCArchive do
     IO.popen("/usr/libexec/PlistBuddy -c \"#{command}\" #{@archive_path.shellescape}/#{plist.shellescape}", &:read).gsub(/\A\s*"?|"?\s*\z/m, "")
   end
 
-  def archive_contains(path)
+  def archive_contains?(path)
     File.exist?("#{@archive_path}/#{path}")
   end
 end

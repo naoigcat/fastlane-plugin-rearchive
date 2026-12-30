@@ -41,20 +41,20 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :archive_path,
-                               description: "The path of the .ipa or .xcarchive to be modified",
-                                  optional: false,
-                                      type: String),
+                                       description: "The path of the .ipa or .xcarchive to be modified",
+                                       optional: false,
+                                       type: String),
 
           FastlaneCore::ConfigItem.new(key: :plist_path,
-                               description: "The name of the .plist file to modify, relative to the .app bundle",
-                                  optional: true,
-                             default_value: "Info.plist",
-                                      type: String),
+                                       description: "The name of the .plist file to modify, relative to the .app bundle",
+                                       optional: true,
+                                       default_value: "Info.plist",
+                                       type: String),
 
           FastlaneCore::ConfigItem.new(key: :plist_commands,
-                               description: "Array of PlistBuddy commands to invoke",
-                                  optional: false,
-                                      type: Array)
+                                       description: "Array of PlistBuddy commands to invoke",
+                                       optional: false,
+                                       type: Array)
         ]
       end
 

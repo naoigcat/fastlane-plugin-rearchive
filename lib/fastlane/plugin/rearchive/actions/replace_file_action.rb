@@ -36,14 +36,14 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :archive_path,
-                               description: "The path of the .ipa or .xcarchive to be modified",
-                                  optional: false,
-                                      type: String),
+                                       description: "The path of the .ipa or .xcarchive to be modified",
+                                       optional: false,
+                                       type: String),
 
           FastlaneCore::ConfigItem.new(key: :files,
-                               description: "Files that should be replaced",
-                                  optional: false,
-                                      type: Hash)
+                                       description: "Files that should be replaced",
+                                       optional: false,
+                                       type: Hash)
         ]
       end
 
