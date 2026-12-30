@@ -25,6 +25,8 @@ jobs:
         cd xcbuild
         test "$(git rev-parse HEAD)" = dbaee552d2f13640773eb1ad3c79c0d2aca7229c
         git submodule update --init --depth 1
+        # Replace the deprecated std::ptr_fun adapter with an equivalent C++11 predicate.
+        sed -i 's/std::not1(std::ptr_fun<int, int>(::isspace))/[](unsigned char c) { return !std::isspace(c); }/g' Libraries/libutil/Headers/libutil/Base.h
         export CFLAGS="-Wno-address-of-packed-member -Wno-stringop-truncation"
         # Supply headers that newer libstdc++ versions no longer include indirectly.
         export CXXFLAGS="$CFLAGS -include cstdint -include cstdlib"
