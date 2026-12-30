@@ -9,6 +9,7 @@ SimpleCov.start
 module SpecHelper
 end
 
+require "ostruct"
 require "fastlane" # to import the Action super class
 require "fastlane/plugin/rearchive" # import the actual plugin
 
