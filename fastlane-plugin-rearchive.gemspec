@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.homepage      = "https://github.com/naoigcat/fastlane-plugin-rearchive"
   spec.license       = "MIT"
   spec.files         = Dir["lib/**/*"] + %w(README.md LICENSE.md)
-  spec.test_files    = spec.files.grep(%r{^(test|spec|features)/})
+  spec.metadata["rubygems_mfa_required"] = "true"
   spec.require_paths = ["lib"]
   spec.required_ruby_version = ">= 2.7"
 
