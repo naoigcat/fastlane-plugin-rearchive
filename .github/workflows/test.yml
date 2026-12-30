@@ -25,9 +25,10 @@ jobs:
         cd xcbuild
         test "$(git rev-parse HEAD)" = dbaee552d2f13640773eb1ad3c79c0d2aca7229c
         git submodule update --init --depth 1
+        export CFLAGS="-Wno-address-of-packed-member -Wno-stringop-truncation"
         # Supply headers that newer libstdc++ versions no longer include indirectly.
-        cmake -S . -B build -G Ninja -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-          -DCMAKE_CXX_FLAGS="-include cstdint -include cstdlib -Wno-address-of-packed-member -Wno-stringop-truncation"
+        export CXXFLAGS="$CFLAGS -include cstdint -include cstdlib"
+        cmake -S . -B build -G Ninja -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         cmake --build build --target PlistBuddy actool
         sudo ln -s "$PWD/build/PlistBuddy" /usr/libexec/PlistBuddy
         sudo ln -s "$PWD/build/actool" /usr/bin/actool
